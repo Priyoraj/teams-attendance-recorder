@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Teams Attendance Recorder: setup</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" width="64" height="64" alt="">
+      <div>
+        <h1>Teams Attendance Recorder is installed</h1>
+        <p class="lead">Three quick checks and it will record every class by itself.</p>
+      </div>
+    </header>
+
+    <section class="step">
+      <span class="num">1</span>
+      <div>
+        <h2>Let Chrome save files without asking</h2>
+        <p>The report is re-saved every minute. If Chrome is set to ask where to save each file, a Save box would pop up each time. Press the button to check.</p>
+        <div class="row">
+          <button id="test" class="primary">Test automatic saving</button>
+          <button id="openSettings">Open download settings</button>
+        </div>
+        <p id="result" class="result" hidden></p>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="num">2</span>
+      <div>
+        <h2>Pin the extension</h2>
+        <p>Click the puzzle-piece icon at the top right of Chrome and pin <b>Teams Attendance Recorder</b>. Its button shows the live count, settings, class lists and past reports.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="num">3</span>
+      <div>
+        <h2>Take your class in Teams on the web</h2>
+        <p>Join the meeting at <a href="https://teams.microsoft.com" target="_blank" rel="noopener">teams.microsoft.com</a> in this browser (the Teams desktop app can't be read by an extension). Recording starts as soon as you join, a small badge appears at the bottom-left of the Teams page, and the report is kept up to date in <b>Downloads › Teams Attendance</b>.</p>
+      </div>
+    </section>
+  </main>
+  <script src="welcome.js"></script>
+</body>
+</html>

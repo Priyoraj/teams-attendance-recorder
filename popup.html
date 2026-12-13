@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Teams Attendance Recorder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div class="brand">
+      <h1>Teams Attendance</h1>
+      <span class="ver" id="ver"></span>
+    </div>
+    <span id="status" class="chip">Not recording</span>
+  </header>
+
+  <main>
+    <section id="askAlert" class="card alert" hidden>
+      <p><b>File updates are paused.</b> Chrome is set to ask where to save every file, which would pop up a Save box during class. Recording continues.</p>
+      <ol>
+        <li>Open Chrome’s download settings.</li>
+        <li>Turn off <b>“Ask where to save each file before downloading”</b>.</li>
+        <li>Come back and press <b>Try again</b>.</li>
+      </ol>
+      <div class="actions">
+        <button id="openDlSettings" class="primary">Open download settings</button>
+        <button id="retrySaving">Try again</button>
+      </div>
+    </section>
+    <section id="live"></section>
+
+    <details id="recentBox" open>
+      <summary>Recent reports</summary>
+      <div id="recentList" class="list"></div>
+    </details>
+
+    <details id="settingsBox">
+      <summary>Settings</summary>
+      <div class="form">
+        <div class="field">
+          <span class="label">Save the report as</span>
+          <div class="checks" id="formats">
+            <label><input type="checkbox" value="xlsx"> Excel</label>
+            <label><input type="checkbox" value="docx"> Word</label>
+            <label><input type="checkbox" value="pdf"> PDF</label>
+            <label><input type="checkbox" value="csv"> CSV</label>
+          </div>
+        </div>
+        <label class="field inline">
+          <span class="label">Update the file every</span>
+          <select id="intervalMin">
+            <option value="0.5">30 seconds</option>
+            <option value="1">1 minute</option>
+            <option value="2">2 minutes</option>
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="label">Folder inside Downloads</span>
+          <input type="text" id="folder" placeholder="(leave empty to save straight into Downloads)" maxlength="80">
+        </label>
+        <label class="field inline">
+          <span class="label">Sort people by</span>
+          <select id="sortBy">
+            <option value="name">Name</option>
+            <option value="joined">Joining time</option>
+          </select>
+        </label>
+        <label class="field inline">
+          <span class="label">Mark “Present” only if attended at least</span>
+          <span class="pct"><input type="number" id="minPercent" min="0" max="100" step="5"> %</span>
+        </label>
+        <p class="hint">0% = everyone who joined is Present.</p>
+        <label class="toggle"><input type="checkbox" id="autoStart"> Start recording automatically when I join a meeting</label>
+        <label class="toggle"><input type="checkbox" id="includeSelf"> Include me in the report</label>
+        <label class="toggle"><input type="checkbox" id="showBadge"> Show the small status badge on the Teams page</label>
+        <label class="toggle"><input type="checkbox" id="hideDownloadBubble"> Hide Chrome’s download pop-up during auto-saves</label>
+        <label class="toggle"><input type="checkbox" id="idbLookup"> Look for missing emails in Teams’ own saved data</label>
+        <p class="hint" id="savedNote" hidden>Saved.</p>
+      </div>
+    </details>
+
+    <details id="classBox">
+      <summary>Class lists <span class="muted">(optional)</span></summary>
+      <div class="form">
+        <p class="hint">Import your class list once (Excel or CSV with a <b>Name</b> column, and optionally <b>Roll No.</b> and <b>Email</b>). Pick it for a meeting and the report adds roll numbers, fills emails, and lists who was <b>absent</b>.</p>
+        <div id="classLists" class="list"></div>
+        <div class="import">
+          <input type="text" id="clName" placeholder="List name, e.g. CSE 5th Sem DCCN" maxlength="60">
+          <input type="file" id="clFile" accept=".xlsx,.csv">
+          <button id="clImport" class="primary">Import list</button>
+          <p class="hint" id="clMsg"></p>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <a href="#" id="diagBtn">Copy diagnostics</a>
+    <span id="diagMsg" class="muted"></span>
+  </footer>
+
+  <template id="liveTpl">
+    <div class="card live">
+      <div class="row top">
+        <span class="rec"><i></i>REC</span>
+        <input class="title" type="text" maxlength="120" title="Class / file name (press Enter to rename)">
+      </div>
+      <div class="stats">
+        <div><b class="v-in">0</b><span>in meeting</span></div>
+        <div><b class="v-total">0</b><span>recorded</span></div>
+        <div><b class="v-email">0</b><span>emails</span></div>
+        <div><b class="v-start">–</b><span>started</span></div>
+      </div>
+      <div class="src"></div>
+      <div class="saved"></div>
+      <div class="files"></div>
+      <label class="cl-pick">Class list
+        <select class="cl-select"></select>
+      </label>
+      <div class="actions">
+        <button class="primary save">Save now</button>
+        <button class="stop">Stop &amp; save final</button>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

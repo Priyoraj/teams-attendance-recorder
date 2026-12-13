@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Teams Attendance Recorder",
+  "short_name": "Teams Attendance",
+  "version": "1.0.0",
+  "description": "Records everyone who attends a Microsoft Teams meeting (name, email, join/leave times, minutes) and keeps an Excel, Word or PDF report updated in your Downloads folder.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "downloads", "downloads.ui", "downloads.open", "alarms", "scripting"],
+  "host_permissions": [
+    "https://teams.microsoft.com/*",
+    "https://teams.cloud.microsoft/*",
+    "https://teams.live.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://teams.microsoft.com/*", "https://teams.cloud.microsoft/*", "https://teams.live.com/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://teams.microsoft.com/*", "https://teams.cloud.microsoft/*", "https://teams.live.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Teams Attendance Recorder",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

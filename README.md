@@ -46,3 +46,7 @@ In the popup › **Class lists**, import an Excel or CSV file with a **Name** co
 ## Files
 
 `manifest.json` · `background.js` (saving files on a timer) · `content.js` (tracking joins and leaves on the Teams page) · `page-hook.js` (reads Teams' live participant list) · `popup.*` · `welcome.*` · `lib/` (Excel, Word, PDF, CSV writers and the report builder) · `icons/`
+
+## License
+
+MIT. Free to use, copy and adapt; see [LICENSE](LICENSE).
